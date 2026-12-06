@@ -61,6 +61,15 @@
           ],
           "markdownDescription": "Setup: **User Interface → Density Settings** (`/lightning/setup/DensitySetup/home`)\n\nChooses the default display density of the org: \"Comfy\" or \"Compact\".\n\n![Density Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/density-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/densitySettings/)"
         },
+        "documentGenerationSettings": {
+          "description": "Document Generation > General Settings. Enabling Design Document Templates in Salesforce also creates the Docgen Document Template Library.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/documentGenerationSettings"
+            }
+          ],
+          "markdownDescription": "Document Generation > General Settings. Enabling Design Document Templates in Salesforce also creates the Docgen Document Template Library.\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/documentGenerationSettings/)"
+        },
         "einsteinConversationInsights": {
           "allOf": [
             {
@@ -68,14 +77,6 @@
             }
           ],
           "markdownDescription": "Setup: **Einstein Conversation Insights** (`/lightning/setup/CallCoachingSettings/home`)\n\nTurns on Einstein Conversation Insights through the Metadata API (`ConversationalIntelligenceSettings.enableCallCoaching`), then waits until Salesforce has created the objects that store the conversations: a deployment returns as soon as the setting is saved, while turning the feature on can take more than 30 minutes. It cannot be turned off again.\n\n![Einstein Conversation Insights](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/einstein-conversation-insights/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/einsteinConversationInsights/)"
-        },
-        "documentGenerationSettings": {
-          "description": "Document Generation > General Settings. Enabling Design Document Templates in Salesforce also creates the Docgen Document Template Library.",
-          "allOf": [
-            {
-              "$ref": "#/definitions/documentGenerationSettings"
-            }
-          ]
         },
         "emailDeliverability": {
           "allOf": [
@@ -542,6 +543,16 @@
         }
       ]
     },
+    "documentGenerationSettings": {
+      "type": "object",
+      "properties": {
+        "designDocumentTemplates": {
+          "type": "boolean",
+          "title": "Design Document Templates in Salesforce"
+        }
+      },
+      "title": "Document Generation Settings"
+    },
     "einsteinConversationInsights": {
       "type": "object",
       "properties": {
@@ -560,16 +571,6 @@
         }
       ],
       "x-prerequisites": ["Einstein Conversation Insights license (scratch org feature CallCoaching)"]
-    },
-    "documentGenerationSettings": {
-      "type": "object",
-      "properties": {
-        "designDocumentTemplates": {
-          "type": "boolean",
-          "title": "Design Document Templates in Salesforce"
-        }
-      },
-      "title": "Document Generation Settings"
     },
     "emailDeliverability": {
       "type": "object",

@@ -13,6 +13,10 @@ import {
   DocumentGenerationSettings as documentGenerationSettings,
   documentGenerationSettingsSchema,
 } from './document-generation-settings/index.js';
+import {
+  EinsteinConversationInsights as einsteinConversationInsights,
+  einsteinConversationInsightsSchema,
+} from './einstein-conversation-insights/index.js';
 import { EmailDeliverability as emailDeliverability, emailDeliverabilitySchema } from './email-deliverability/index.js';
 import {
   HighVelocitySalesSettings as highVelocitySalesSettings,
