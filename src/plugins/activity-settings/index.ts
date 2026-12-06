@@ -7,13 +7,25 @@ export const activitySettingsSchema = z
       .boolean()
       .meta({
         title: 'Allow Users to Relate Multiple Contacts to Tasks and Events',
+        'x-irreversible': true,
       })
       .describe(
         'Although the Metadata API has a ActivitiesSettings.allowUsersToRelateMultipleContactsToTasksAndEvents field, it is not possible to enable this setting using an API. Warning: can only be disabled with help of the salesforce.com Support team. https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activitiessettings.htm',
       )
       .optional(),
   })
-  .meta({ id: 'activitySettings', title: 'Activity Settings' });
+  .meta({
+    id: 'activitySettings',
+    title: 'Activity Settings',
+    description: [
+      'Setup: **Feature Settings → Sales → Activity Settings** (`/lightning/setup/HomeActivitiesSetupPage/home`)',
+      '',
+      'Although the Metadata API has an `ActivitiesSettings.allowUsersToRelateMultipleContactsToTasksAndEvents` field, it is read-only since API v36.0: the setting cannot be enabled through an API.',
+      '',
+      '![Activity Settings](src/plugins/activity-settings/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ allowUsersToRelateMultipleContactsToTasksAndEvents: true }],
+  });
 
 const BASE_PATH = '/setup/activitiesSetupPage.apexp';
 

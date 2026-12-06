@@ -5,40 +5,69 @@
     "settings": {
       "type": "object",
       "properties": {
+        "accountIntelligenceView": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/accountIntelligenceView"
+            }
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Sales → Account Intelligence** (`/lightning/setup/AccountInspectionSettings/home`)\n\nTurns the Account Intelligence view on or off.\n\n![Account Intelligence View](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/account-intelligence-view/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/accountIntelligenceView/)"
+        },
         "activitySettings": {
           "allOf": [
             {
               "$ref": "#/definitions/activitySettings"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Sales → Activity Settings** (`/lightning/setup/HomeActivitiesSetupPage/home`)\n\nAlthough the Metadata API has an `ActivitiesSettings.allowUsersToRelateMultipleContactsToTasksAndEvents` field, it is read-only since API v36.0: the setting cannot be enabled through an API.\n\n![Activity Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/activity-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/activitySettings/)"
         },
         "authProviders": {
           "allOf": [
             {
               "$ref": "#/definitions/authProviders"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Identity → Auth. Providers** (`/lightning/setup/AuthProviders/home`)\n\nUpdates the Consumer Key and the Consumer Secret of existing Auth Providers, keyed by their API name. Reference the secret with an environment variable (`\"${MY_SECRET}\"`) rather than writing it in the config file: it is masked in the output of `apply`.\n\n![Auth. Provider](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/auth-providers/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/authProviders/)"
+        },
+        "callSummaries": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/callSummaries"
+            }
+          ],
+          "markdownDescription": "Setup: **Salesforce Go → Call Summaries** (`/lightning/setup/page/feature/sales-cloud-call-summaries/home`)\n\nTurns on Call Summaries, the summaries of voice and video calls written by Einstein generative AI, and waits until Salesforce has created the object that stores them. Deploying `ConversationalIntelligenceSettings` with `enableCallSummarization` often fails with `OrgPreferences.GenECI`, and the setting can read `true` before that object exists. Turning it off uses the Metadata API.\n\n![Call Summaries](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/call-summaries/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/callSummaries/)"
         },
         "companyInformation": {
           "allOf": [
             {
               "$ref": "#/definitions/companyInformation"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Company Settings → Company Information** (`/lightning/setup/CompanyProfileInfo/home`)\n\nSets the Currency Locale of the org, which no Metadata API type represents.\n\n![Company Information](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/company-information/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/companyInformation/)"
         },
         "customerPortal": {
           "allOf": [
             {
               "$ref": "#/definitions/customerPortal"
             }
-          ]
+          ],
+          "markdownDescription": "Salesforce Classic Setup: **Customize → Customer Portal → Customer Portal Settings** (`/_ui/core/portal/CustomerSuccessPortalSetup/e`)\n\nEnables the Customer Portal, configures its portals (self-registration, profiles) and the custom objects available in it.\n\n![Customer Portal](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/customer-portal/customer-portal-setup.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/customerPortal/)"
         },
         "densitySettings": {
           "allOf": [
             {
               "$ref": "#/definitions/densitySettings"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **User Interface → Density Settings** (`/lightning/setup/DensitySetup/home`)\n\nChooses the default display density of the org: \"Comfy\" or \"Compact\".\n\n![Density Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/density-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/densitySettings/)"
+        },
+        "einsteinConversationInsights": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/einsteinConversationInsights"
+            }
+          ],
+          "markdownDescription": "Setup: **Einstein Conversation Insights** (`/lightning/setup/CallCoachingSettings/home`)\n\nTurns on Einstein Conversation Insights through the Metadata API (`ConversationalIntelligenceSettings.enableCallCoaching`), then waits until Salesforce has created the objects that store the conversations: a deployment returns as soon as the setting is saved, while turning the feature on can take more than 30 minutes. It cannot be turned off again.\n\n![Einstein Conversation Insights](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/einstein-conversation-insights/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/einsteinConversationInsights/)"
         },
         "documentGenerationSettings": {
           "description": "Document Generation > General Settings. Enabling Design Document Templates in Salesforce also creates the Docgen Document Template Library.",
@@ -53,146 +82,210 @@
             {
               "$ref": "#/definitions/emailDeliverability"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Email → Deliverability** (`/lightning/setup/OrgEmailSettings/home`)\n\nChooses the access level: \"No access\", \"System email only\" or \"All email\".\n\n![Email Deliverability](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/email-deliverability/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/emailDeliverability/)"
         },
         "highVelocitySalesSettings": {
           "allOf": [
             {
               "$ref": "#/definitions/highVelocitySalesSettings"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Sales → Sales Engagement → Sales Engagement Settings** (`/lightning/setup/SalesEngagement/home`)\n\nDue to a bug, High Velocity Sales (Sales Engagement) needs to be set up and enabled initially using the user interface. Once set up, it can be configured with the [HighVelocitySalesSettings](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_highvelocitysalessettings.htm) metadata.\n\n![Set Up and Enable Sales Engagement](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/high-velocity-sales-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/highVelocitySalesSettings/)"
         },
         "historyTracking": {
           "default": [],
           "title": "History Tracking",
-          "description": "This feature specifically closes a gap where you cannot enable field history tracking for custom Person Account fields via the Metadata API.",
+          "description": "Enables or disables history tracking on objects and on their fields (**Object Manager → Fields & Relationships → Set History Tracking**).\n\nIt closes a gap of the Metadata API, which cannot enable field history tracking on custom Person Account fields.\n\n![Set History Tracking](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/history-tracking/screenshot.webp)",
+          "examples": [
+            [
+              {
+                "objectApiName": "Account",
+                "enableHistoryTracking": true,
+                "fieldHistoryTracking": [
+                  {
+                    "fieldApiName": "Industry",
+                    "enableHistoryTracking": true
+                  },
+                  {
+                    "fieldApiName": "Rating",
+                    "enableHistoryTracking": true
+                  }
+                ]
+              }
+            ]
+          ],
+          "x-prerequisites": ["Person Accounts enabled, to track Person Account fields"],
           "type": "array",
           "items": {
             "$ref": "#/definitions/historyTracking"
-          }
+          },
+          "markdownDescription": "Enables or disables history tracking on objects and on their fields (**Object Manager → Fields & Relationships → Set History Tracking**).\n\nIt closes a gap of the Metadata API, which cannot enable field history tracking on custom Person Account fields.\n\n![Set History Tracking](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/history-tracking/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/historyTracking/)"
         },
         "homePageLayouts": {
           "allOf": [
             {
               "$ref": "#/definitions/homePageLayouts"
             }
-          ]
+          ],
+          "markdownDescription": "Salesforce Classic Setup: **Customize → Home → Home Page Layouts** (`/setup/ui/assignhomelayoutedit.jsp`)\n\nAssigns Home Page Layouts to profiles.\n\n![Home Page Layout Assignment](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/home-page-layouts/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/homePageLayouts/)"
         },
         "lightningExperienceSettings": {
           "allOf": [
             {
               "$ref": "#/definitions/lightningExperienceSettings"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **User Interface → Themes and Branding** (`/lightning/setup/ThemingAndBranding/home`)\n\nActivates a Lightning Experience theme. Although the Metadata API has an `activeThemeName` field in `LightningExperienceSettings`, it cannot activate the standard themes like `Lightning`, `LightningLite` or `SalesforceCosmos`.\n\n![Themes and Branding](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/lightning-experience-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/lightningExperienceSettings/)"
         },
         "listViewCustomButtons": {
           "default": [],
           "title": "List View Custom Buttons",
-          "description": "Manage the selected custom buttons in the list view button layout (Aloha Search Layout) for any object. Buttons are identified by their WebLink API Name (DeveloperName), with optional namespace prefix (e.g. 'AssignTask' or 'th_dev__AssignTask').",
+          "description": "Object Manager: **(object) → Search Layouts for Salesforce Classic → List View**\n\nManages the custom buttons selected in the list view button layout of any object. Buttons are identified by the API name of their WebLink, with an optional namespace prefix (`AssignTask` or `th_dev__AssignTask`).\n\n![List View Custom Buttons](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/list-view-custom-buttons/screenshot.webp)",
+          "examples": [
+            [
+              {
+                "objectApiName": "Task",
+                "buttons": ["MyListButton", "MyOtherListButton"],
+                "removeOtherButtons": true
+              }
+            ]
+          ],
           "type": "array",
           "items": {
             "$ref": "#/definitions/listViewCustomButtons"
-          }
+          },
+          "markdownDescription": "Object Manager: **(object) → Search Layouts for Salesforce Classic → List View**\n\nManages the custom buttons selected in the list view button layout of any object. Buttons are identified by the API name of their WebLink, with an optional namespace prefix (`AssignTask` or `th_dev__AssignTask`).\n\n![List View Custom Buttons](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/list-view-custom-buttons/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/listViewCustomButtons/)"
         },
         "linkedInSalesNavigatorSettings": {
           "allOf": [
             {
               "$ref": "#/definitions/linkedInSalesNavigatorSettings"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Sales → LinkedIn Sales Navigator** (`/lightning/setup/LinkedInSalesNavigatorPage/home`)\n\nEnables or disables the Sales Navigator integration.\n\n![LinkedIn Sales Navigator](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/linkedin-sales-navigator-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/linkedInSalesNavigatorSettings/)"
         },
         "omniChannelSettings": {
           "allOf": [
             {
               "$ref": "#/definitions/omniChannelSettings"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Service → Omni-Channel → Omni-Channel Settings** (`/lightning/setup/OmniChannelSettings/home`)\n\nEnables the status-based capacity model.\n\n![Omni-Channel Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/omni-channel-settings/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/omniChannelSettings/)"
         },
         "opportunitySplits": {
           "allOf": [
             {
               "$ref": "#/definitions/opportunitySplits"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Sales → Opportunities → Opportunity Splits Settings** (`/lightning/setup/OpportunitySplitSetup/home`)\n\nEnables and sets up Opportunity Splits. Opportunity Teams must be enabled first, for example by deploying the `Opportunity` settings with `<enableOpportunityTeam>true</enableOpportunityTeam>`.\n\n![Opportunity Splits Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/opportunity-splits/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/opportunitySplits/)"
         },
         "permissionSets": {
           "default": [],
           "title": "Permission Sets",
+          "description": "Gives Permission Sets access to service presence statuses (Omni-Channel), by the API names of the statuses.\n\n![Service Presence Statuses Access](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/permission-sets/screenshot.webp)",
+          "examples": [
+            [
+              {
+                "permissionSetName": "Support_Agent",
+                "servicePresenceStatuses": ["Available", "Busy"]
+              }
+            ]
+          ],
+          "x-prerequisites": ["Omni-Channel enabled"],
           "type": "array",
           "items": {
             "$ref": "#/definitions/permissionSet"
-          }
+          },
+          "markdownDescription": "Gives Permission Sets access to service presence statuses (Omni-Channel), by the API names of the statuses.\n\n![Service Presence Statuses Access](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/permission-sets/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/permissionSets/)"
         },
         "picklists": {
           "allOf": [
             {
               "$ref": "#/definitions/picklists"
             }
-          ]
+          ],
+          "markdownDescription": "Changes picklist values in ways the Metadata API cannot:\n\n- replace a value by another one in the records using it, then deactivate or delete the old value;\n- activate or deactivate values;\n- rename the API name of a value (`newApiName`, and its label with `newLabel`), active or inactive: Salesforce updates the records holding it, without field history nor automation. A deployment of a renamed value creates a new value instead, so rename it in your source too. The org must allow it (`PicklistSettings.isPicklistApiNameEditDisabled` false);\n- manage (create, modify, delete) the field dependencies of custom fields. An existing field dependency of the dependent field is deleted first.\n\n![Contract Status picklist values](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/picklists/contract-status.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/picklists/)"
         },
         "recordTypes": {
           "allOf": [
             {
               "$ref": "#/definitions/recordTypes"
             }
-          ]
+          ],
+          "markdownDescription": "Deletes inactive record types, optionally replacing them by another record type where they are used.\n\n![Record Types](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/record-types/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/recordTypes/)"
         },
         "relateContactToMultipleAccounts": {
           "allOf": [
             {
               "$ref": "#/definitions/relateContactToMultipleAccounts"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Sales → Account Settings** (`/lightning/setup/AccountSettings/home`)\n\nEnabling it through the Metadata API (`AccountSettings.enableRelateContactToMultipleAccounts`) does not always make the `AccountContactRelation` object available. Enabling it in Setup always does.\n\n![Account Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/relate-contact-to-multiple-accounts/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/relateContactToMultipleAccounts/)"
         },
         "reportsAndDashboards": {
           "allOf": [
             {
               "$ref": "#/definitions/reportsAndDashboards"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Feature Settings → Analytics → Reports & Dashboards → Folder Sharing**\n\nEnables Enhanced Folder Sharing. Orgs created after the Summer ’13 release already have it.\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/reportsAndDashboards/)"
         },
         "salesforceCpqConfig": {
           "allOf": [
             {
               "$ref": "#/definitions/salesforceCpqConfig"
             }
-          ]
-        },
-        "salesforceToSalesforce": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/salesforceToSalesforce"
-            }
-          ]
+          ],
+          "markdownDescription": "Setup: **Installed Packages → Salesforce CPQ → Configure**\n\nSets the settings of the Salesforce CPQ package.\n\n![Salesforce CPQ settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/salesforce-cpq-config/documents.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/salesforceCpqConfig/)"
         },
         "security": {
           "allOf": [
             {
               "$ref": "#/definitions/security"
             }
-          ]
+          ],
+          "markdownDescription": "**Certificate and Key Management**: Setup **Security → Certificate and Key Management** (`/lightning/setup/CertificatesAndKeysManagement/home`). Imports certificates from a Java Keystore (JKS) and creates self-signed certificates.\n\n![Import Certificate from Keystore](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/security/certificates.webp)\n\n**Authentication Configuration**: Setup **Company Settings → My Domain** (`/lightning/setup/OrgDomain/home`). Toggles the authentication services of the Authentication Configuration section.\n\n![Authentication Configuration](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/security/authentication-configuration.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/security/)"
         },
         "serviceChannels": {
           "default": [],
           "title": "Service Channels",
+          "description": "Configures the capacity model of Service Channels (Omni-Channel): status-based capacity, the status field and its in-progress values.\n\n![Service Channel capacity](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/service-channels/screenshot.webp)",
+          "examples": [
+            [
+              {
+                "serviceChannelDeveloperName": "Case",
+                "capacity": {
+                  "capacityModel": "StatusBased",
+                  "statusField": "Case.Status",
+                  "valuesForInProgress": ["Working"]
+                }
+              }
+            ]
+          ],
+          "x-prerequisites": ["Omni-Channel enabled, with the status-based capacity model (omniChannelSettings)"],
           "type": "array",
           "items": {
             "$ref": "#/definitions/serviceChannel"
-          }
+          },
+          "markdownDescription": "Configures the capacity model of Service Channels (Omni-Channel): status-based capacity, the status field and its in-progress values.\n\n![Service Channel capacity](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/service-channels/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/serviceChannels/)"
         },
         "slack": {
           "allOf": [
             {
               "$ref": "#/definitions/slack"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Slack → Slack Apps Setup** (`/lightning/setup/SlackSetupAssistant/home`)\n\nAgrees to the terms and conditions and enables the Sales Cloud for Slack app.\n\n![Slack Apps Setup](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/slack/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/slack/)"
         },
         "userAccessPolicies": {
           "allOf": [
             {
               "$ref": "#/definitions/userAccessPolicies"
             }
-          ]
+          ],
+          "markdownDescription": "Setup: **Users → User Access Policies** (`/lightning/setup/UserAccessPolicies/home`)\n\nActivates or deactivates User Access Policies, chooses when they run (on create, update, or both), and runs Apply To All.\n\n![User Access Policy](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/user-access-policies/screenshot.webp)\n\n[Documentation](https://amtrack.github.io/sfdx-browserforce-plugin/settings/userAccessPolicies/)"
         }
       },
       "additionalProperties": false
@@ -202,16 +295,43 @@
   "title": "Browserforce Configuration",
   "description": "The browserforce config file contains the configuration values that defines browser automation tasks for Salesforce orgs.",
   "definitions": {
+    "accountIntelligenceView": {
+      "type": "object",
+      "properties": {
+        "enable": {
+          "type": "boolean",
+          "title": "Enable Account Intelligence View"
+        }
+      },
+      "title": "Account Intelligence View",
+      "description": "Setup: **Feature Settings → Sales → Account Intelligence** (`/lightning/setup/AccountInspectionSettings/home`)\n\nTurns the Account Intelligence view on or off.\n\n![Account Intelligence View](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/account-intelligence-view/screenshot.webp)",
+      "examples": [
+        {
+          "enable": true
+        },
+        {
+          "enable": false
+        }
+      ],
+      "x-prerequisites": ["Account Intelligence available in the org (scratch org feature AccountInspection)"]
+    },
     "activitySettings": {
       "type": "object",
       "properties": {
         "allowUsersToRelateMultipleContactsToTasksAndEvents": {
           "type": "boolean",
           "title": "Allow Users to Relate Multiple Contacts to Tasks and Events",
+          "x-irreversible": true,
           "description": "Although the Metadata API has a ActivitiesSettings.allowUsersToRelateMultipleContactsToTasksAndEvents field, it is not possible to enable this setting using an API. Warning: can only be disabled with help of the salesforce.com Support team. https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_activitiessettings.htm"
         }
       },
-      "title": "Activity Settings"
+      "title": "Activity Settings",
+      "description": "Setup: **Feature Settings → Sales → Activity Settings** (`/lightning/setup/HomeActivitiesSetupPage/home`)\n\nAlthough the Metadata API has an `ActivitiesSettings.allowUsersToRelateMultipleContactsToTasksAndEvents` field, it is read-only since API v36.0: the setting cannot be enabled through an API.\n\n![Activity Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/activity-settings/screenshot.webp)",
+      "examples": [
+        {
+          "allowUsersToRelateMultipleContactsToTasksAndEvents": true
+        }
+      ]
     },
     "authProviders": {
       "type": "object",
@@ -235,8 +355,40 @@
           }
         }
       },
-      "description": "Configuration for updating Auth Provider Consumer Key and Consumer Secret",
-      "title": "Auth Providers"
+      "description": "Setup: **Identity → Auth. Providers** (`/lightning/setup/AuthProviders/home`)\n\nUpdates the Consumer Key and the Consumer Secret of existing Auth Providers, keyed by their API name. Reference the secret with an environment variable (`\"${MY_SECRET}\"`) rather than writing it in the config file: it is masked in the output of `apply`.\n\n![Auth. Provider](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/auth-providers/screenshot.webp)",
+      "title": "Auth Providers",
+      "examples": [
+        {
+          "MyAuthProvider": {
+            "consumerKey": "my-consumer-key",
+            "consumerSecret": "${MY_AUTH_PROVIDER_SECRET}"
+          }
+        }
+      ]
+    },
+    "callSummaries": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enable Call Summaries",
+          "description": "Turning on Call Summaries using ConversationalIntelligenceSettings Metadata (enableCallSummarization) often fails with OrgPreferences.GenECI, so it is turned on in Setup > Salesforce Go > Call Summaries instead.\nIt is turned off using Metadata https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationalintelligencesettings.htm"
+        }
+      },
+      "title": "Call Summaries",
+      "description": "Setup: **Salesforce Go → Call Summaries** (`/lightning/setup/page/feature/sales-cloud-call-summaries/home`)\n\nTurns on Call Summaries, the summaries of voice and video calls written by Einstein generative AI, and waits until Salesforce has created the object that stores them. Deploying `ConversationalIntelligenceSettings` with `enableCallSummarization` often fails with `OrgPreferences.GenECI`, and the setting can read `true` before that object exists. Turning it off uses the Metadata API.\n\n![Call Summaries](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/call-summaries/screenshot.webp)",
+      "examples": [
+        {
+          "enabled": true
+        },
+        {
+          "enabled": false
+        }
+      ],
+      "x-prerequisites": [
+        "Einstein Conversation Insights turned on (scratch org feature CallCoaching and ConversationalIntelligenceSettings.enableCallCoaching)",
+        "Einstein Generative AI turned on (scratch org feature Einstein1AIPlatform and EinsteinGptSettings.enableEinsteinGptPlatform)"
+      ]
     },
     "companyInformation": {
       "type": "object",
@@ -246,8 +398,13 @@
           "title": "Default Currency"
         }
       },
-      "description": "",
-      "title": "Company Information"
+      "title": "Company Information",
+      "description": "Setup: **Company Settings → Company Information** (`/lightning/setup/CompanyProfileInfo/home`)\n\nSets the Currency Locale of the org, which no Metadata API type represents.\n\n![Company Information](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/company-information/screenshot.webp)",
+      "examples": [
+        {
+          "defaultCurrencyIsoCode": "English (South Africa) - ZAR"
+        }
+      ]
     },
     "customerPortal": {
       "type": "object",
@@ -255,6 +412,7 @@
         "enabled": {
           "type": "boolean",
           "title": "Enable Customer Portal",
+          "x-irreversible": true,
           "description": "Although the Metadata API has a OrgSettings.enableCustomerSuccessPortal field, enabling this via the browser can be handy because it automatically creates a Portal named 'Customer Portal', where the admin and emailSenderAddress are set to the current user. Warning: cannot be disabled once enabled"
         },
         "portals": {
@@ -274,8 +432,30 @@
           }
         }
       },
-      "description": "Only available in Salesforce Classic UI",
-      "title": "Customer Portal Settings"
+      "title": "Customer Portal Settings",
+      "description": "Salesforce Classic Setup: **Customize → Customer Portal → Customer Portal Settings** (`/_ui/core/portal/CustomerSuccessPortalSetup/e`)\n\nEnables the Customer Portal, configures its portals (self-registration, profiles) and the custom objects available in it.\n\n![Customer Portal](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/customer-portal/customer-portal-setup.webp)",
+      "examples": [
+        {
+          "enabled": true
+        },
+        {
+          "portals": [
+            {
+              "name": "Customer Portal",
+              "isSelfRegistrationActivated": true
+            }
+          ]
+        },
+        {
+          "availableCustomObjects": [
+            {
+              "name": "MyObject",
+              "available": true
+            }
+          ]
+        }
+      ],
+      "x-user-interface": "classic"
     },
     "portal": {
       "type": "object",
@@ -351,7 +531,35 @@
           "description": "Choose the default display setting for your org"
         }
       },
-      "title": "Density Settings"
+      "title": "Density Settings",
+      "description": "Setup: **User Interface → Density Settings** (`/lightning/setup/DensitySetup/home`)\n\nChooses the default display density of the org: \"Comfy\" or \"Compact\".\n\n![Density Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/density-settings/screenshot.webp)",
+      "examples": [
+        {
+          "density": "Compact"
+        },
+        {
+          "density": "Comfy"
+        }
+      ]
+    },
+    "einsteinConversationInsights": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enable Einstein Conversation Insights",
+          "x-irreversible": true,
+          "description": "Turning on Einstein Conversation Insights in the scratch org definition can take more than 30 minutes to complete, and a Metadata deploy does not wait for it to complete.\nIt is turned on using ConversationalIntelligenceSettings Metadata (enableCallCoaching) after the org is created, waiting until it is completely turned on https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_conversationalintelligencesettings.htm\nWarning: it cannot be turned off using Browserforce."
+        }
+      },
+      "title": "Einstein Conversation Insights",
+      "description": "Setup: **Einstein Conversation Insights** (`/lightning/setup/CallCoachingSettings/home`)\n\nTurns on Einstein Conversation Insights through the Metadata API (`ConversationalIntelligenceSettings.enableCallCoaching`), then waits until Salesforce has created the objects that store the conversations: a deployment returns as soon as the setting is saved, while turning the feature on can take more than 30 minutes. It cannot be turned off again.\n\n![Einstein Conversation Insights](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/einstein-conversation-insights/screenshot.webp)",
+      "examples": [
+        {
+          "enabled": true
+        }
+      ],
+      "x-prerequisites": ["Einstein Conversation Insights license (scratch org feature CallCoaching)"]
     },
     "documentGenerationSettings": {
       "type": "object",
@@ -373,7 +581,19 @@
           "description": "Choose the email Deliverability Access Level required"
         }
       },
-      "title": "Email Deliverability Settings"
+      "title": "Email Deliverability Settings",
+      "description": "Setup: **Email → Deliverability** (`/lightning/setup/OrgEmailSettings/home`)\n\nChooses the access level: \"No access\", \"System email only\" or \"All email\".\n\n![Email Deliverability](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/email-deliverability/screenshot.webp)",
+      "examples": [
+        {
+          "accessLevel": "All email"
+        },
+        {
+          "accessLevel": "System email only"
+        },
+        {
+          "accessLevel": "No access"
+        }
+      ]
     },
     "highVelocitySalesSettings": {
       "type": "object",
@@ -383,8 +603,14 @@
           "title": "Set Up and Enable High Velocity Sales"
         }
       },
-      "description": "Due to a bug, High Velocity Sales needs to be set up and enabled initially using the UI.\nOnce set up, it can be configured using HighVelocitySalesSettings Metadata https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_highvelocitysalessettings.htm",
-      "title": "HighVelocitySalesSettings"
+      "title": "HighVelocitySalesSettings",
+      "description": "Setup: **Feature Settings → Sales → Sales Engagement → Sales Engagement Settings** (`/lightning/setup/SalesEngagement/home`)\n\nDue to a bug, High Velocity Sales (Sales Engagement) needs to be set up and enabled initially using the user interface. Once set up, it can be configured with the [HighVelocitySalesSettings](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_highvelocitysalessettings.htm) metadata.\n\n![Set Up and Enable Sales Engagement](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/high-velocity-sales-settings/screenshot.webp)",
+      "examples": [
+        {
+          "setUpAndEnable": true
+        }
+      ],
+      "x-prerequisites": ["High Velocity Sales license (scratch org feature HighVelocitySales)"]
     },
     "historyTracking": {
       "type": "object",
@@ -438,8 +664,23 @@
           }
         }
       },
-      "description": "Assign Home Page Layouts for Profiles. Only available in Salesforce Classic UI",
-      "title": "Home Page Layouts"
+      "title": "Home Page Layouts",
+      "description": "Salesforce Classic Setup: **Customize → Home → Home Page Layouts** (`/setup/ui/assignhomelayoutedit.jsp`)\n\nAssigns Home Page Layouts to profiles.\n\n![Home Page Layout Assignment](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/home-page-layouts/screenshot.webp)",
+      "examples": [
+        {
+          "homePageLayoutAssignments": [
+            {
+              "profile": "StandardUser",
+              "layout": "MyHomePageLayout"
+            },
+            {
+              "profile": "SystemAdministrator",
+              "layout": ""
+            }
+          ]
+        }
+      ],
+      "x-user-interface": "classic"
     },
     "homePageLayoutAssignment": {
       "type": "object",
@@ -464,8 +705,13 @@
           "description": "The API Name of the Lightning Experience Theme to be activated"
         }
       },
-      "description": "Although the Metadata API has a field activeThemeName in LightningExperienceSettings it's not possible to activate any of the standard themes like Lightning and LightningLite or SalesforceCosmos.",
-      "title": "LightningExperienceSettings"
+      "title": "LightningExperienceSettings",
+      "description": "Setup: **User Interface → Themes and Branding** (`/lightning/setup/ThemingAndBranding/home`)\n\nActivates a Lightning Experience theme. Although the Metadata API has an `activeThemeName` field in `LightningExperienceSettings`, it cannot activate the standard themes like `Lightning`, `LightningLite` or `SalesforceCosmos`.\n\n![Themes and Branding](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/lightning-experience-settings/screenshot.webp)",
+      "examples": [
+        {
+          "activeThemeName": "Lightning"
+        }
+      ]
     },
     "listViewCustomButtons": {
       "type": "object",
@@ -502,7 +748,16 @@
           "title": "Enable LinkedIn Sales Navigator Integration"
         }
       },
-      "title": "LinkedIn Sales Navigator Settings"
+      "title": "LinkedIn Sales Navigator Settings",
+      "description": "Setup: **Feature Settings → Sales → LinkedIn Sales Navigator** (`/lightning/setup/LinkedInSalesNavigatorPage/home`)\n\nEnables or disables the Sales Navigator integration.\n\n![LinkedIn Sales Navigator](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/linkedin-sales-navigator-settings/screenshot.webp)",
+      "examples": [
+        {
+          "enabled": true
+        },
+        {
+          "enabled": false
+        }
+      ]
     },
     "omniChannelSettings": {
       "type": "object",
@@ -513,7 +768,14 @@
           "description": "Route and track work based on changes to work status and ownership."
         }
       },
-      "title": "Omni-Channel Settings"
+      "title": "Omni-Channel Settings",
+      "description": "Setup: **Feature Settings → Service → Omni-Channel → Omni-Channel Settings** (`/lightning/setup/OmniChannelSettings/home`)\n\nEnables the status-based capacity model.\n\n![Omni-Channel Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/omni-channel-settings/screenshot.webp)",
+      "examples": [
+        {
+          "enableStatusBasedCapacityModel": true
+        }
+      ],
+      "x-prerequisites": ["Omni-Channel enabled"]
     },
     "opportunitySplits": {
       "type": "object",
@@ -524,7 +786,16 @@
           "description": "Prerequisite: Opportunity Teams must be enabled e.g. by deploying 'Settings:Opportunity' containing `<enableOpportunityTeam>true</enableOpportunityTeam>`."
         }
       },
-      "title": "OpportunitySplits Settings"
+      "title": "OpportunitySplits Settings",
+      "description": "Setup: **Feature Settings → Sales → Opportunities → Opportunity Splits Settings** (`/lightning/setup/OpportunitySplitSetup/home`)\n\nEnables and sets up Opportunity Splits. Opportunity Teams must be enabled first, for example by deploying the `Opportunity` settings with `<enableOpportunityTeam>true</enableOpportunityTeam>`.\n\n![Opportunity Splits Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/opportunity-splits/screenshot.webp)",
+      "examples": [
+        {
+          "enabled": true
+        },
+        {
+          "enabled": false
+        }
+      ]
     },
     "permissionSet": {
       "type": "object",
@@ -572,7 +843,51 @@
           ]
         }
       },
-      "title": "Picklists"
+      "title": "Picklists",
+      "description": "Changes picklist values in ways the Metadata API cannot:\n\n- replace a value by another one in the records using it, then deactivate or delete the old value;\n- activate or deactivate values;\n- rename the API name of a value (`newApiName`, and its label with `newLabel`), active or inactive: Salesforce updates the records holding it, without field history nor automation. A deployment of a renamed value creates a new value instead, so rename it in your source too. The org must allow it (`PicklistSettings.isPicklistApiNameEditDisabled` false);\n- manage (create, modify, delete) the field dependencies of custom fields. An existing field dependency of the dependent field is deleted first.\n\n![Contract Status picklist values](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/picklists/contract-status.webp)",
+      "examples": [
+        {
+          "picklistValues": [
+            {
+              "metadataType": "StandardValueSet",
+              "metadataFullName": "LeadSource",
+              "value": "Phone Inquiry",
+              "newValue": "Other"
+            }
+          ]
+        },
+        {
+          "picklistValues": [
+            {
+              "metadataType": "StandardValueSet",
+              "metadataFullName": "LeadSource",
+              "value": "Purchased List",
+              "newValue": "Other",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "picklistValues": [
+            {
+              "metadataType": "CustomField",
+              "metadataFullName": "Account.MyPicklist__c",
+              "value": "MyOldValue",
+              "active": false
+            }
+          ]
+        },
+        {
+          "picklistValues": [
+            {
+              "metadataType": "StandardValueSet",
+              "metadataFullName": "LeadSource",
+              "value": "Partner Referral",
+              "newApiName": "Partner_Referral"
+            }
+          ]
+        }
+      ]
     },
     "picklistAction": {
       "type": "object",
@@ -609,6 +924,16 @@
         "absent": {
           "type": "boolean",
           "description": "ensure the picklist value is absent/deleted"
+        },
+        "newApiName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "rename the API name of the value: the records holding it follow"
+        },
+        "newLabel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "with newApiName: the new label of the renamed value"
         }
       },
       "required": ["metadataType", "metadataFullName"]
@@ -656,7 +981,18 @@
           }
         }
       },
-      "title": "RecordTypes"
+      "title": "RecordTypes",
+      "description": "Deletes inactive record types, optionally replacing them by another record type where they are used.\n\n![Record Types](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/record-types/screenshot.webp)",
+      "examples": [
+        {
+          "deletions": [
+            {
+              "fullName": "Account.MyOldRecordType",
+              "replacement": "Account.MyRecordType"
+            }
+          ]
+        }
+      ]
     },
     "recordTypeAction": {
       "type": "object",
@@ -681,7 +1017,13 @@
           "description": "This allows you to enable the 'Relate contact to multiple Accounts' in the Account settings. Doing this through the metadata API will not always make the AccountContactRelation object available. Enabling the feature using the setup does always work, therefore this plugin."
         }
       },
-      "title": "RelateContactToMultipleAccounts Settings"
+      "title": "RelateContactToMultipleAccounts Settings",
+      "description": "Setup: **Feature Settings → Sales → Account Settings** (`/lightning/setup/AccountSettings/home`)\n\nEnabling it through the Metadata API (`AccountSettings.enableRelateContactToMultipleAccounts`) does not always make the `AccountContactRelation` object available. Enabling it in Setup always does.\n\n![Account Settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/relate-contact-to-multiple-accounts/screenshot.webp)",
+      "examples": [
+        {
+          "enabled": true
+        }
+      ]
     },
     "reportsAndDashboards": {
       "type": "object",
@@ -694,7 +1036,15 @@
           ]
         }
       },
-      "title": "Reports & Dashboards"
+      "title": "Reports & Dashboards",
+      "description": "Setup: **Feature Settings → Analytics → Reports & Dashboards → Folder Sharing**\n\nEnables Enhanced Folder Sharing. Orgs created after the Summer ’13 release already have it.",
+      "examples": [
+        {
+          "folderSharing": {
+            "enableEnhancedFolderSharing": true
+          }
+        }
+      ]
     },
     "folderSharing": {
       "type": "object",
@@ -702,7 +1052,9 @@
         "enableEnhancedFolderSharing": {
           "type": "boolean",
           "title": "Enable access levels for sharing report and dashboard folders",
-          "$comment": "If your organization was created after the Summer ’13 Salesforce release, you already have enhanced folder sharing"
+          "x-irreversible": true,
+          "$comment": "If your organization was created after the Summer ’13 Salesforce release, you already have enhanced folder sharing",
+          "description": "Cannot be disabled once enabled."
         }
       },
       "title": "Folder Sharing"
@@ -989,7 +1341,9 @@
             },
             "enableEvergreenSubscriptions": {
               "type": "boolean",
-              "title": "Enable Evergreen Subscriptions"
+              "title": "Enable Evergreen Subscriptions",
+              "x-irreversible": true,
+              "description": "Once enabled, Salesforce CPQ disables the checkbox: evergreen subscriptions cannot be turned off."
             },
             "legacyAmendRenewService": {
               "type": "boolean",
@@ -1153,18 +1507,17 @@
           "title": "Additional Settings"
         }
       },
-      "title": "SalesforceCpqConfig Settings"
-    },
-    "salesforceToSalesforce": {
-      "type": "object",
-      "properties": {
-        "enabled": {
-          "type": "boolean",
-          "title": "Enable Salesforce to Salesforce",
-          "description": "Warning: cannot be disabled once enabled"
+      "title": "SalesforceCpqConfig Settings",
+      "description": "Setup: **Installed Packages → Salesforce CPQ → Configure**\n\nSets the settings of the Salesforce CPQ package.\n\n![Salesforce CPQ settings](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/salesforce-cpq-config/documents.webp)",
+      "examples": [
+        {
+          "documents": {
+            "documentFolder": "UserPersonalDocuments",
+            "postToFeed": false
+          }
         }
-      },
-      "title": "Salesforce to Salesforce Settings"
+      ],
+      "x-prerequisites": ["Salesforce CPQ managed package (SBQQ) installed"]
     },
     "security": {
       "type": "object",
@@ -1184,7 +1537,33 @@
           ]
         }
       },
-      "title": "Security Controls"
+      "title": "Security Controls",
+      "description": "**Certificate and Key Management**: Setup **Security → Certificate and Key Management** (`/lightning/setup/CertificatesAndKeysManagement/home`). Imports certificates from a Java Keystore (JKS) and creates self-signed certificates.\n\n![Import Certificate from Keystore](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/security/certificates.webp)\n\n**Authentication Configuration**: Setup **Company Settings → My Domain** (`/lightning/setup/OrgDomain/home`). Toggles the authentication services of the Authentication Configuration section.\n\n![Authentication Configuration](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/security/authentication-configuration.webp)",
+      "examples": [
+        {
+          "certificateAndKeyManagement": {
+            "certificates": [
+              {
+                "name": "MySelfSignedCert",
+                "label": "My Self Signed Cert",
+                "keysize": 2048,
+                "exportable": true
+              }
+            ]
+          }
+        },
+        {
+          "certificateAndKeyManagement": {
+            "importFromKeystore": [
+              {
+                "name": "MyCert",
+                "filePath": "certs/keystore.jks",
+                "password": "${KEYSTORE_PASSWORD}"
+              }
+            ]
+          }
+        }
+      ]
     },
     "certificateAndKeyManagement": {
       "type": "object",
@@ -1339,9 +1718,10 @@
       },
       "title": "Capacity Settings",
       "if": {
+        "required": ["capacityModel"],
         "properties": {
           "capacityModel": {
-            "const": "Status-based"
+            "const": "StatusBased"
           }
         }
       },
@@ -1349,8 +1729,25 @@
         "required": ["statusField", "valuesForInProgress"]
       },
       "else": {
-        "not": {
-          "required": ["statusField", "valuesForInProgress"]
+        "if": {
+          "required": ["capacityModel"],
+          "properties": {
+            "capacityModel": {
+              "const": "TabBased"
+            }
+          }
+        },
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": ["statusField"]
+              },
+              {
+                "required": ["valuesForInProgress"]
+              }
+            ]
+          }
         }
       }
     },
@@ -1360,6 +1757,7 @@
         "agreeToTermsAndConditions": {
           "type": "boolean",
           "title": "Agree to Termns and Conditions",
+          "x-irreversible": true,
           "description": "Once the terms have been accepted, this cannot be reverted."
         },
         "enableSalesCloudForSlack": {
@@ -1367,7 +1765,14 @@
           "title": "Enable the 'Sales Cloud for Slack' Slack App"
         }
       },
-      "title": "Slack Apps Setup"
+      "title": "Slack Apps Setup",
+      "description": "Setup: **Slack → Slack Apps Setup** (`/lightning/setup/SlackSetupAssistant/home`)\n\nAgrees to the terms and conditions and enables the Sales Cloud for Slack app.\n\n![Slack Apps Setup](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/slack/screenshot.webp)",
+      "examples": [
+        {
+          "agreeToTermsAndConditions": true,
+          "enableSalesCloudForSlack": true
+        }
+      ]
     },
     "userAccessPolicies": {
       "type": "object",
@@ -1375,14 +1780,45 @@
         "accessPolicies": {
           "default": [],
           "title": "Access Policies",
-          "description": "List of user access policies to activate or deactivate",
+          "description": "List of user access policies to activate, deactivate or apply to all users",
           "type": "array",
           "items": {
             "$ref": "#/definitions/accessPolicy"
           }
         }
       },
-      "title": "User Access Policies"
+      "title": "User Access Policies",
+      "description": "Setup: **Users → User Access Policies** (`/lightning/setup/UserAccessPolicies/home`)\n\nActivates or deactivates User Access Policies, chooses when they run (on create, update, or both), and runs Apply To All.\n\n![User Access Policy](https://raw.githubusercontent.com/amtrack/sfdx-browserforce-plugin/main/src/plugins/user-access-policies/screenshot.webp)",
+      "examples": [
+        {
+          "accessPolicies": [
+            {
+              "apiName": "Grant_Permissions",
+              "active": true,
+              "on": "Create"
+            }
+          ]
+        },
+        {
+          "accessPolicies": [
+            {
+              "apiName": "Grant_Permissions",
+              "active": true,
+              "on": "Create",
+              "applyToAll": true
+            }
+          ]
+        },
+        {
+          "accessPolicies": [
+            {
+              "apiName": "Grant_Permissions",
+              "applyToAll": true
+            }
+          ]
+        }
+      ],
+      "x-prerequisites": ["User Access Policies enabled (User Management Settings)"]
     },
     "accessPolicy": {
       "type": "object",
@@ -1393,15 +1829,21 @@
         },
         "active": {
           "type": "boolean",
-          "description": "Whether the policy should be active (true) or inactive (false)"
+          "description": "Whether the policy should be active (true) or inactive (false). Leave it out to keep the current status of the policy."
         },
         "on": {
           "type": "string",
           "enum": ["Create", "Update", "CreateAndUpdate"],
-          "description": "Optional: specify when to apply the policy - 'Create', 'Update', or 'CreateAndUpdate'"
+          "description": "Optional: specify when to apply the policy - 'Create', 'Update', or 'CreateAndUpdate'. Only used when active is true."
+        },
+        "applyToAll": {
+          "type": "boolean",
+          "title": "Apply To All",
+          "x-irreversible": true,
+          "description": "Run Apply To All once the policy is set: assigns its access to every user matching its criteria. Runs Apply To All at each apply: Salesforce keeps no state that tells it already ran. A run cannot be undone."
         }
       },
-      "required": ["apiName", "active"]
+      "required": ["apiName"]
     }
   }
 }

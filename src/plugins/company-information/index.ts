@@ -6,12 +6,22 @@ export const companyInformationSchema = z
   .object({
     defaultCurrencyIsoCode: z.string().meta({ title: 'Default Currency' }).optional(),
   })
-  .describe('')
-  .meta({ id: 'companyInformation', title: 'Company Information' });
+  .meta({
+    id: 'companyInformation',
+    title: 'Company Information',
+    description: [
+      'Setup: **Company Settings → Company Information** (`/lightning/setup/CompanyProfileInfo/home`)',
+      '',
+      'Sets the Currency Locale of the org, which no Metadata API type represents.',
+      '',
+      '![Company Information](src/plugins/company-information/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ defaultCurrencyIsoCode: 'English (South Africa) - ZAR' }],
+  });
 
 const getUrl = (orgId: string): SalesforceUrlPath => `/${orgId}/e`;
 
-const CURRENCY_DROPDOWN_SELECTOR = '#DefaultCurrencyIsoCode';
+export const CURRENCY_DROPDOWN_SELECTOR = '#DefaultCurrencyIsoCode';
 const SAVE_BUTTON_SELECTOR = 'input[class="btn"][type="submit"][name="save"]';
 
 export type CompanyInformationConfig = z.infer<typeof companyInformationSchema>;

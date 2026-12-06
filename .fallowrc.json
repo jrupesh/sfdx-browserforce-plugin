@@ -1,6 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": ["bin/*.js", "src/commands/**/*.ts", "test/**/*.ts"],
+  "entry": ["bin/*.js", "src/commands/**/*.ts"],
+  "supportEntry": ["scripts/**/*.ts", "test/**/*.ts"],
+  "ignorePatterns": ["docs/**"],
+  "ignoreBinaries": ["sf"],
   "ignoreDependencies": [
     "@jsforce/jsforce-node",
     "@oclif/core",

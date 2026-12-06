@@ -1,8 +1,9 @@
 {
   "name": "sfdx-browserforce-plugin",
-  "version": "0.0.0-development",
+  "version": "7.2.2",
   "description": "sfdx plugin for browser automation",
   "author": "Matthias Rolke <mr.amtrack@gmail.com>",
+  "homepage": "https://amtrack.github.io/sfdx-browserforce-plugin/",
   "type": "module",
   "bin": {
     "sfdx-browserforce-plugin": "bin/run"
@@ -12,13 +13,14 @@
     "@salesforce/sf-plugins-core": "13.0.0",
     "p-retry": "8.0.0",
     "playwright": "1.61.1",
-    "zod": "4.5.2"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@salesforce/dev-scripts": "13.0.2",
     "oclif": "4.23.30",
     "prettier": "3.9.6",
-    "typescript": "*"
+    "typescript": "*",
+    "yaml": "2.9.0"
   },
   "files": [
     "/bin",
@@ -37,9 +39,15 @@
     "bin": "sf",
     "topicSeparator": " ",
     "commands": "./lib/commands",
+    "repositoryPrefix": "<%- repo %>/blob/main/<%- commandPath %>",
     "topics": {
       "browserforce": {
-        "description": "browser automation for Salesforce setup pages"
+        "description": "browser automation for Salesforce setup pages",
+        "subtopics": {
+          "plugins": {
+            "description": "describe and validate the settings Browserforce can apply"
+          }
+        }
       }
     },
     "additionalHelpFlags": [
@@ -58,13 +66,14 @@
   "scripts": {
     "build": "rm -rf lib && tsc -p . && oclif manifest && oclif readme && npm run generate:schema",
     "develop": "bash scripts/develop.sh",
-    "format": "npx prettier --write \"+(src|test)/**/*.+(ts|js|json)\"",
+    "format": "prettier --write .",
+    "generate:docs": "npm run build && bash scripts/generate-docs.sh",
     "generate:plugin": "npx --yes hygen plugin new",
     "generate:schema": "node --loader ts-node/esm --no-warnings=ExperimentalWarning scripts/generate-schema.ts",
     "prepack": "npm run build",
     "prepare": "npm run build",
     "test": "tsc -p test && nyc --reporter=lcov --reporter=text mocha \"test/**/*.test.ts\" \"src/**/*.test.ts\"",
     "test:e2e": "tsc -p test && mocha --slow 30s --timeout 2m --file test/e2e-setup.ts \"test/**/*.e2e-spec.ts\" \"src/**/*.e2e-spec.ts\"",
-    "test:format": "npx prettier --check \"+(src|test)/**/*.+(ts|js|json)\""
+    "test:format": "prettier --check ."
   }
 }

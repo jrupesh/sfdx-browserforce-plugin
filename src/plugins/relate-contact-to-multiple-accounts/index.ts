@@ -14,7 +14,18 @@ export const relateContactToMultipleAccountsSchema = z
       )
       .optional(),
   })
-  .meta({ id: 'relateContactToMultipleAccounts', title: 'RelateContactToMultipleAccounts Settings' });
+  .meta({
+    id: 'relateContactToMultipleAccounts',
+    title: 'RelateContactToMultipleAccounts Settings',
+    description: [
+      'Setup: **Feature Settings → Sales → Account Settings** (`/lightning/setup/AccountSettings/home`)',
+      '',
+      'Enabling it through the Metadata API (`AccountSettings.enableRelateContactToMultipleAccounts`) does not always make the `AccountContactRelation` object available. Enabling it in Setup always does.',
+      '',
+      '![Account Settings](src/plugins/relate-contact-to-multiple-accounts/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ enabled: true }],
+  });
 
 const BASE_PATH = '/accounts/accountSetup.apexp';
 

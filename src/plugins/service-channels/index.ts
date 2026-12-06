@@ -14,7 +14,26 @@ const serviceChannelSchema = z
   })
   .meta({ id: 'serviceChannel' });
 
-export const serviceChannelsSchema = z.array(serviceChannelSchema).default([]).meta({ title: 'Service Channels' });
+export const serviceChannelsSchema = z
+  .array(serviceChannelSchema)
+  .default([])
+  .meta({
+    title: 'Service Channels',
+    description: [
+      'Configures the capacity model of Service Channels (Omni-Channel): status-based capacity, the status field and its in-progress values.',
+      '',
+      '![Service Channel capacity](src/plugins/service-channels/screenshot.webp)',
+    ].join('\n'),
+    examples: [
+      [
+        {
+          serviceChannelDeveloperName: 'Case',
+          capacity: { capacityModel: 'StatusBased', statusField: 'Case.Status', valuesForInProgress: ['Working'] },
+        },
+      ],
+    ],
+    'x-prerequisites': ['Omni-Channel enabled, with the status-based capacity model (omniChannelSettings)'],
+  });
 
 type ServiceChannel = {
   serviceChannelDeveloperName: string;

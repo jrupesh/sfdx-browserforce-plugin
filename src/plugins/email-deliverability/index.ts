@@ -9,11 +9,22 @@ export const emailDeliverabilitySchema = z
       .describe('Choose the email Deliverability Access Level required')
       .optional(),
   })
-  .meta({ id: 'emailDeliverability', title: 'Email Deliverability Settings' });
+  .meta({
+    id: 'emailDeliverability',
+    title: 'Email Deliverability Settings',
+    description: [
+      'Setup: **Email → Deliverability** (`/lightning/setup/OrgEmailSettings/home`)',
+      '',
+      'Chooses the access level: "No access", "System email only" or "All email".',
+      '',
+      '![Email Deliverability](src/plugins/email-deliverability/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ accessLevel: 'All email' }, { accessLevel: 'System email only' }, { accessLevel: 'No access' }],
+  });
 
 const BASE_PATH = '/email-admin/editOrgEmailSettings.apexp';
 
-const ACCESS_LEVEL_SELECTOR = 'select[id$=":sendEmailAccessControlSelect"]';
+export const ACCESS_LEVEL_SELECTOR = 'select[id$=":sendEmailAccessControlSelect"]';
 const CONFIRM_MESSAGE_SELECTOR = 'span[id$=":successText"]';
 const SAVE_BUTTON_SELECTOR = 'input[id$=":saveBtn"]';
 

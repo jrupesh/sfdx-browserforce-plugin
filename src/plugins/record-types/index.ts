@@ -20,7 +20,16 @@ export const recordTypesSchema = z
       })
       .describe('Delete inactive record types'),
   })
-  .meta({ id: 'recordTypes', title: 'RecordTypes' });
+  .meta({
+    id: 'recordTypes',
+    title: 'RecordTypes',
+    description: [
+      'Deletes inactive record types, optionally replacing them by another record type where they are used.',
+      '',
+      '![Record Types](src/plugins/record-types/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ deletions: [{ fullName: 'Account.MyOldRecordType', replacement: 'Account.MyRecordType' }] }],
+  });
 
 type RecordTypesConfig = z.infer<typeof recordTypesSchema>;
 

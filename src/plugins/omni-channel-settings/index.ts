@@ -11,12 +11,24 @@ export const omniChannelSettingsSchema = z
       .describe('Route and track work based on changes to work status and ownership.')
       .optional(),
   })
-  .meta({ id: 'omniChannelSettings', title: 'Omni-Channel Settings' });
+  .meta({
+    id: 'omniChannelSettings',
+    title: 'Omni-Channel Settings',
+    description: [
+      'Setup: **Feature Settings → Service → Omni-Channel → Omni-Channel Settings** (`/lightning/setup/OmniChannelSettings/home`)',
+      '',
+      'Enables the status-based capacity model.',
+      '',
+      '![Omni-Channel Settings](src/plugins/omni-channel-settings/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ enableStatusBasedCapacityModel: true }],
+    'x-prerequisites': ['Omni-Channel enabled'],
+  });
 
 const BASE_PATH = '/omnichannel/settings.apexp';
 
 const SAVE_BUTTON_SELECTOR = 'input[id$=":save"]';
-const STATUS_CAPACITY_TOGGLE_SELECTOR = 'input[id$=":toggleOmniStatusCapModelPref"]';
+export const STATUS_CAPACITY_TOGGLE_SELECTOR = 'input[id$=":toggleOmniStatusCapModelPref"]';
 
 export type OmniChannelSettingsConfig = z.infer<typeof omniChannelSettingsSchema>;
 

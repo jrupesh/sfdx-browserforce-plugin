@@ -10,7 +10,18 @@ export const densitySettingsSchema = z
       .describe('Choose the default display setting for your org')
       .optional(),
   })
-  .meta({ id: 'densitySettings', title: 'Density Settings' });
+  .meta({
+    id: 'densitySettings',
+    title: 'Density Settings',
+    description: [
+      'Setup: **User Interface → Density Settings** (`/lightning/setup/DensitySetup/home`)',
+      '',
+      'Chooses the default display density of the org: "Comfy" or "Compact".',
+      '',
+      '![Density Settings](src/plugins/density-settings/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ density: 'Compact' }, { density: 'Comfy' }],
+  });
 
 const BASE_PATH = '/lightning/setup/DensitySetup/home';
 

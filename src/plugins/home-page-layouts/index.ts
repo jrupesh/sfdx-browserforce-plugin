@@ -17,10 +17,25 @@ export const homePageLayoutsSchema = z
       title: 'Home Page Layout Assignment',
     }),
   })
-  .describe('Assign Home Page Layouts for Profiles. Only available in Salesforce Classic UI')
   .meta({
     id: 'homePageLayouts',
     title: 'Home Page Layouts',
+    description: [
+      'Salesforce Classic Setup: **Customize → Home → Home Page Layouts** (`/setup/ui/assignhomelayoutedit.jsp`)',
+      '',
+      'Assigns Home Page Layouts to profiles.',
+      '',
+      '![Home Page Layout Assignment](src/plugins/home-page-layouts/screenshot.webp)',
+    ].join('\n'),
+    examples: [
+      {
+        homePageLayoutAssignments: [
+          { profile: 'StandardUser', layout: 'MyHomePageLayout' },
+          { profile: 'SystemAdministrator', layout: '' },
+        ],
+      },
+    ],
+    'x-user-interface': 'classic',
   });
 
 const BASE_PATH: SalesforceUrlPath = `/setup/ui/assignhomelayoutedit.jsp?retURL=${encodeURIComponent('/setup/forcecomHomepage.apexp')}`;

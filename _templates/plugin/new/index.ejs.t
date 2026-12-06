@@ -1,6 +1,5 @@
 ---
 to: src/plugins/<%= h.changeCase.paramCase(name) %>/index.ts
-sh: "npx prettier --write 'src/plugins/<%= h.changeCase.paramCase(name) %>/*' 'src/plugins/index.ts' && npm run generate:schema"
 ---
 <%
   const camelCase = h.changeCase.camelCase(name);
@@ -19,11 +18,23 @@ export const <%= camelCase %>Schema = z
       })
       .optional(),
   })
-  .meta({ id: '<%= camelCase %>', title: '<%= pascalCase %> Settings' });
+  .meta({
+    id: '<%= camelCase %>',
+    title: '<%= pascalCase %> Settings',
+    // Markdown shown on the documentation page of the setting (npm run generate:docs), in IDEs and in plugins list.
+    // Once /document-setting <%= camelCase %> captured its screenshot, add the line
+    // '![<%= pascalCase %>](src/plugins/<%= h.changeCase.paramCase(name) %>/screenshot.webp)'
+    description: [
+      'Setup: **Security → Login Access Policies** (`/partnerbt/loginAccessPolicies.apexp`)',
+      '',
+      'What the setting does, and why the Metadata API cannot do it.',
+    ].join('\n'),
+    examples: [{ enabled: true }],
+  });
 
-const BASE_PATH = '/partnerbt/loginAccessPolicies.apexp';
+export const BASE_PATH = '/partnerbt/loginAccessPolicies.apexp';
 
-const ENABLED_SELECTOR = 'input[id$="adminsCanLogInAsAny"]';
+export const ENABLED_SELECTOR = 'input[id$="adminsCanLogInAsAny"]';
 
 export type <%= pascalCase %>Config = z.infer<typeof <%= camelCase %>Schema>;
 
