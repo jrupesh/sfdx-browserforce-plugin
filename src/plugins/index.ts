@@ -4,6 +4,10 @@ import { AuthProviders as authProviders, authProvidersSchema } from './auth-prov
 import { CompanyInformation as companyInformation, companyInformationSchema } from './company-information/index.js';
 import { CustomerPortal as customerPortal, customerPortalSchema } from './customer-portal/index.js';
 import { DensitySettings as densitySettings, densitySettingsSchema } from './density-settings/index.js';
+import {
+  DocumentGenerationSettings as documentGenerationSettings,
+  documentGenerationSettingsSchema,
+} from './document-generation-settings/index.js';
 import { EmailDeliverability as emailDeliverability, emailDeliverabilitySchema } from './email-deliverability/index.js';
 import {
   HighVelocitySalesSettings as highVelocitySalesSettings,
@@ -58,6 +62,7 @@ export const drivers = {
   companyInformation,
   customerPortal,
   densitySettings,
+  documentGenerationSettings,
   emailDeliverability,
   highVelocitySalesSettings,
   historyTracking,
@@ -86,6 +91,7 @@ export const schemas: Record<keyof typeof drivers, z.ZodType> = {
   companyInformation: companyInformationSchema,
   customerPortal: customerPortalSchema,
   densitySettings: densitySettingsSchema,
+  documentGenerationSettings: documentGenerationSettingsSchema,
   emailDeliverability: emailDeliverabilitySchema,
   highVelocitySalesSettings: highVelocitySalesSettingsSchema,
   historyTracking: historyTrackingSchema,

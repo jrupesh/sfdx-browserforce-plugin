@@ -40,6 +40,14 @@
             }
           ]
         },
+        "documentGenerationSettings": {
+          "description": "Document Generation > General Settings. Enabling Design Document Templates in Salesforce also creates the Docgen Document Template Library.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/documentGenerationSettings"
+            }
+          ]
+        },
         "emailDeliverability": {
           "allOf": [
             {
@@ -344,6 +352,16 @@
         }
       },
       "title": "Density Settings"
+    },
+    "documentGenerationSettings": {
+      "type": "object",
+      "properties": {
+        "designDocumentTemplates": {
+          "type": "boolean",
+          "title": "Design Document Templates in Salesforce"
+        }
+      },
+      "title": "Document Generation Settings"
     },
     "emailDeliverability": {
       "type": "object",
