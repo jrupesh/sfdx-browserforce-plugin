@@ -1,0 +1,9 @@
+# allowlist: only ts/js/json in src/ and test/
+/*
+!/src/
+!/test/
+**/*.*
+!**/*.ts
+!**/*.js
+!**/*.json
+/*.*

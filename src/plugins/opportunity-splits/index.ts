@@ -15,7 +15,18 @@ export const opportunitySplitsSchema = z
       )
       .optional(),
   })
-  .meta({ id: 'opportunitySplits', title: 'OpportunitySplits Settings' });
+  .meta({
+    id: 'opportunitySplits',
+    title: 'OpportunitySplits Settings',
+    description: [
+      'Setup: **Feature Settings → Sales → Opportunities → Opportunity Splits Settings** (`/lightning/setup/OpportunitySplitSetup/home`)',
+      '',
+      'Enables and sets up Opportunity Splits. Opportunity Teams must be enabled first, for example by deploying the `Opportunity` settings with `<enableOpportunityTeam>true</enableOpportunityTeam>`.',
+      '',
+      '![Opportunity Splits Settings](src/plugins/opportunity-splits/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ enabled: true }, { enabled: false }],
+  });
 
 export type OpportunitySplitsConfig = z.infer<typeof opportunitySplitsSchema>;
 

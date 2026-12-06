@@ -4,13 +4,15 @@ on:
   push:
     branches:
       - main
-      - next
   pull_request:
     branches:
       - main
   workflow_dispatch:
   schedule:
     - cron: "0 4 * * 5" # every Friday 04:00
+
+permissions:
+  contents: read
 
 env:
   CPQ: ${{ vars.CPQ }}
@@ -56,25 +58,36 @@ jobs:
           compression-level: 0
           if-no-files-found: ignore
           retention-days: 14
-  release:
+  release-please:
     needs: test
-    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       issues: write
       pull-requests: write
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: rp
+  publish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-      - name: Release package
+      - name: Stage package on npm (approve on npmjs.com)
         run: |
-          npm install --ignore-scripts --global semantic-release
-          semantic-release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          npm ci --ignore-scripts
+          npm stage publish

@@ -1,9 +1,22 @@
 import { z } from 'zod';
+import {
+  AccountIntelligenceView as accountIntelligenceView,
+  accountIntelligenceViewSchema,
+} from './account-intelligence-view/index.js';
 import { ActivitySettings as activitySettings, activitySettingsSchema } from './activity-settings/index.js';
 import { AuthProviders as authProviders, authProvidersSchema } from './auth-providers/index.js';
+import { CallSummaries as callSummaries, callSummariesSchema } from './call-summaries/index.js';
 import { CompanyInformation as companyInformation, companyInformationSchema } from './company-information/index.js';
 import { CustomerPortal as customerPortal, customerPortalSchema } from './customer-portal/index.js';
 import { DensitySettings as densitySettings, densitySettingsSchema } from './density-settings/index.js';
+import {
+  DocumentGenerationSettings as documentGenerationSettings,
+  documentGenerationSettingsSchema,
+} from './document-generation-settings/index.js';
+import {
+  EinsteinConversationInsights as einsteinConversationInsights,
+  einsteinConversationInsightsSchema,
+} from './einstein-conversation-insights/index.js';
 import { EmailDeliverability as emailDeliverability, emailDeliverabilitySchema } from './email-deliverability/index.js';
 import {
   HighVelocitySalesSettings as highVelocitySalesSettings,
@@ -43,21 +56,21 @@ import {
   SalesforceCpqConfig as salesforceCpqConfig,
   salesforceCpqConfigSchema,
 } from './salesforce-cpq-config/index.js';
-import {
-  SalesforceToSalesforce as salesforceToSalesforce,
-  salesforceToSalesforceSchema,
-} from './salesforce-to-salesforce/index.js';
 import { Security as security, securitySchema } from './security/index.js';
 import { ServiceChannels as serviceChannels, serviceChannelsSchema } from './service-channels/index.js';
 import { Slack as slack, slackSchema } from './slack/index.js';
 import { UserAccessPolicies as userAccessPolicies, userAccessPoliciesSchema } from './user-access-policies/index.js';
 
 export const drivers = {
+  accountIntelligenceView,
   activitySettings,
   authProviders,
+  callSummaries,
   companyInformation,
   customerPortal,
   densitySettings,
+  documentGenerationSettings,
+  einsteinConversationInsights,
   emailDeliverability,
   highVelocitySalesSettings,
   historyTracking,
@@ -73,7 +86,6 @@ export const drivers = {
   relateContactToMultipleAccounts,
   reportsAndDashboards,
   salesforceCpqConfig,
-  salesforceToSalesforce,
   security,
   serviceChannels,
   slack,
@@ -81,11 +93,15 @@ export const drivers = {
 } as const;
 
 export const schemas: Record<keyof typeof drivers, z.ZodType> = {
+  accountIntelligenceView: accountIntelligenceViewSchema,
   activitySettings: activitySettingsSchema,
   authProviders: authProvidersSchema,
+  callSummaries: callSummariesSchema,
   companyInformation: companyInformationSchema,
   customerPortal: customerPortalSchema,
   densitySettings: densitySettingsSchema,
+  documentGenerationSettings: documentGenerationSettingsSchema,
+  einsteinConversationInsights: einsteinConversationInsightsSchema,
   emailDeliverability: emailDeliverabilitySchema,
   highVelocitySalesSettings: highVelocitySalesSettingsSchema,
   historyTracking: historyTrackingSchema,
@@ -101,7 +117,6 @@ export const schemas: Record<keyof typeof drivers, z.ZodType> = {
   relateContactToMultipleAccounts: relateContactToMultipleAccountsSchema,
   reportsAndDashboards: reportsAndDashboardsSchema,
   salesforceCpqConfig: salesforceCpqConfigSchema,
-  salesforceToSalesforce: salesforceToSalesforceSchema,
   security: securitySchema,
   serviceChannels: serviceChannelsSchema,
   slack: slackSchema,

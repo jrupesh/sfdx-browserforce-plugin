@@ -44,10 +44,27 @@ export const historyTrackingSchema = z
   .default([])
   .meta({
     title: 'History Tracking',
-  })
-  .describe(
-    'This feature specifically closes a gap where you cannot enable field history tracking for custom Person Account fields via the Metadata API.',
-  );
+    description: [
+      'Enables or disables history tracking on objects and on their fields (**Object Manager → Fields & Relationships → Set History Tracking**).',
+      '',
+      'It closes a gap of the Metadata API, which cannot enable field history tracking on custom Person Account fields.',
+      '',
+      '![Set History Tracking](src/plugins/history-tracking/screenshot.webp)',
+    ].join('\n'),
+    examples: [
+      [
+        {
+          objectApiName: 'Account',
+          enableHistoryTracking: true,
+          fieldHistoryTracking: [
+            { fieldApiName: 'Industry', enableHistoryTracking: true },
+            { fieldApiName: 'Rating', enableHistoryTracking: true },
+          ],
+        },
+      ],
+    ],
+    'x-prerequisites': ['Person Accounts enabled, to track Person Account fields'],
+  });
 
 const BASE_PATH: SalesforceUrlPath = `/ui/setup/layout/FieldHistoryTracking?pEntity={APINAME}&retURL=${encodeURIComponent('/setup/forcecomHomepage.apexp')}`;
 

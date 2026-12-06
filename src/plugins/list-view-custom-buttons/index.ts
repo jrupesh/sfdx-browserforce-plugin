@@ -51,10 +51,15 @@ export const listViewCustomButtonsSchema = z
   .default([])
   .meta({
     title: 'List View Custom Buttons',
-  })
-  .describe(
-    "Manage the selected custom buttons in the list view button layout (Aloha Search Layout) for any object. Buttons are identified by their WebLink API Name (DeveloperName), with optional namespace prefix (e.g. 'AssignTask' or 'th_dev__AssignTask').",
-  );
+    description: [
+      'Object Manager: **(object) → Search Layouts for Salesforce Classic → List View**',
+      '',
+      'Manages the custom buttons selected in the list view button layout of any object. Buttons are identified by the API name of their WebLink, with an optional namespace prefix (`AssignTask` or `th_dev__AssignTask`).',
+      '',
+      '![List View Custom Buttons](src/plugins/list-view-custom-buttons/screenshot.webp)',
+    ].join('\n'),
+    examples: [[{ objectApiName: 'Task', buttons: ['MyListButton', 'MyOtherListButton'], removeOtherButtons: true }]],
+  });
 
 const AVAILABLE_LISTBOX_NAME = 'Available Buttons';
 const SELECTED_LISTBOX_NAME = 'Selected Buttons';
@@ -82,7 +87,7 @@ export class ListViewCustomButtons extends BrowserforcePlugin {
     const results: ListViewCustomButtonsConfig[] = [];
 
     for (const entry of definition) {
-      const page = await this.browserforce.openPage(buildPagePath(entry.objectApiName));
+      await using page = await this.browserforce.openPage(buildPagePath(entry.objectApiName));
       const selectedListbox = page.getByRole('listbox', { name: SELECTED_LISTBOX_NAME });
       await selectedListbox.waitFor();
 
@@ -133,7 +138,7 @@ export class ListViewCustomButtons extends BrowserforcePlugin {
 
       const targetButtonIds = buttons.map((b) => b.Id.slice(0, 15)!);
 
-      const page = await this.browserforce.openPage(buildPagePath(entry.objectApiName));
+      await using page = await this.browserforce.openPage(buildPagePath(entry.objectApiName));
       const availableListbox = page.getByRole('listbox', { name: AVAILABLE_LISTBOX_NAME });
       const selectedListbox = page.getByRole('listbox', { name: SELECTED_LISTBOX_NAME });
       await availableListbox.waitFor();

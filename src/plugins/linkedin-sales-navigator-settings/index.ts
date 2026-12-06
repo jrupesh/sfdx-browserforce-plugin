@@ -6,7 +6,18 @@ export const linkedInSalesNavigatorSettingsSchema = z
   .object({
     enabled: z.boolean().meta({ title: 'Enable LinkedIn Sales Navigator Integration' }).optional(),
   })
-  .meta({ id: 'linkedInSalesNavigatorSettings', title: 'LinkedIn Sales Navigator Settings' });
+  .meta({
+    id: 'linkedInSalesNavigatorSettings',
+    title: 'LinkedIn Sales Navigator Settings',
+    description: [
+      'Setup: **Feature Settings → Sales → LinkedIn Sales Navigator** (`/lightning/setup/LinkedInSalesNavigatorPage/home`)',
+      '',
+      'Enables or disables the Sales Navigator integration.',
+      '',
+      '![LinkedIn Sales Navigator](src/plugins/linkedin-sales-navigator-settings/screenshot.webp)',
+    ].join('\n'),
+    examples: [{ enabled: true }, { enabled: false }],
+  });
 
 export type LinkedInSalesNavigatorSettingsConfig = z.infer<typeof linkedInSalesNavigatorSettingsSchema>;
 

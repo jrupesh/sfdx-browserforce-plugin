@@ -2,6 +2,7 @@ import assert from 'assert';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { ConfigParser } from '../src/config-parser.js';
+import { hallOfFameUrl, SETTINGS_DOC_URL, settingDocUrl } from '../src/docs.js';
 import { drivers, schemas } from '../src/plugins/index.js';
 
 describe('ConfigParser', () => {
@@ -60,6 +61,15 @@ describe('ConfigParser', () => {
         ConfigParser.parse(drivers, definition);
       }, /Invalid browserforce configuration:\ndensitySettings\.density: /);
     });
+    it('should end each error with the documentation page of its setting', () => {
+      assert.throws(
+        () => ConfigParser.parse(drivers, { settings: { densitySettings: { density: 'Roomy' }, foo: {} } }),
+        (err: Error) =>
+          err.message.includes('densitySettings.density: ') &&
+          err.message.includes(`(${settingDocUrl('densitySettings')})`) &&
+          err.message.includes(`(${SETTINGS_DOC_URL})`),
+      );
+    });
     it('should fail parsing a config with a missing required nested property', () => {
       const definition = {
         settings: {
@@ -71,6 +81,78 @@ describe('ConfigParser', () => {
       assert.throws(() => {
         ConfigParser.parse(drivers, definition);
       }, /picklists\.picklistValues\.0\.metadataFullName/);
+    });
+  });
+
+  describe('validate()', () => {
+    it('returns no issue for a valid config', () => {
+      assert.deepStrictEqual(ConfigParser.validate({ settings: { densitySettings: { density: 'Compact' } } }), []);
+    });
+    it('reports a missing settings attribute', () => {
+      assert.deepStrictEqual(ConfigParser.validate({}), [
+        { path: 'settings', message: "Missing 'settings' attribute", docUrl: SETTINGS_DOC_URL },
+      ]);
+      assert.deepStrictEqual(ConfigParser.validate(undefined)[0].path, 'settings');
+    });
+    it('reports every invalid value with its path', () => {
+      const issues = ConfigParser.validate({
+        settings: {
+          densitySettings: { density: 'Roomy' },
+          picklists: { picklistValues: [{ metadataType: 'CustomField' }] },
+        },
+      });
+      assert.deepStrictEqual(
+        issues.map((issue) => issue.path),
+        ['settings.densitySettings.density', 'settings.picklists.picklistValues.0.metadataFullName'],
+      );
+      assert.deepStrictEqual(
+        issues.map((issue) => issue.docUrl),
+        [settingDocUrl('densitySettings'), settingDocUrl('picklists')],
+      );
+    });
+    it('reports an unknown setting', () => {
+      const issues = ConfigParser.validate({ settings: { foo: {} } });
+      assert.strictEqual(issues.length, 1);
+      assert.match(issues[0].message, /foo/);
+      assert.strictEqual(issues[0].docUrl, SETTINGS_DOC_URL);
+    });
+    it('reports a removed setting once, with its migration instructions', () => {
+      const issues = ConfigParser.validate({ settings: { deferSharingCalculation: { suspend: true } } });
+      assert.deepStrictEqual(
+        issues.map((issue) => issue.path),
+        ['settings.deferSharingCalculation'],
+      );
+      assert.strictEqual(issues[0].docUrl, hallOfFameUrl('defersharingcalculation'));
+      assert.ok(issues[0].message.includes(issues[0].docUrl));
+    });
+    it('reports an unknown setting next to a removed one without repeating the removed one', () => {
+      const issues = ConfigParser.validate({ settings: { communities: {}, foo: {} } });
+      assert.deepStrictEqual(
+        issues.map((issue) => issue.path),
+        ['settings.communities', 'settings'],
+      );
+      assert.strictEqual(issues[1].message, 'Unrecognized key: "foo"');
+    });
+    it('accepts environment variable references in place of any value only when allowed', () => {
+      const definition = {
+        settings: {
+          accountIntelligenceView: { enable: '${AIV_ENABLED}' },
+          densitySettings: { density: '${DENSITY}' },
+          historyTracking: '${TRACKING}',
+        },
+      };
+      assert.deepStrictEqual(ConfigParser.validate(definition, { allowEnvReferences: true }), []);
+      assert.strictEqual(ConfigParser.validate(definition).length, 3);
+    });
+    it('still reports other errors when references are allowed', () => {
+      const issues = ConfigParser.validate(
+        { settings: { accountIntelligenceView: { enable: '${AIV_ENABLED}' }, densitySettings: { density: 'Roomy' } } },
+        { allowEnvReferences: true },
+      );
+      assert.deepStrictEqual(
+        issues.map((issue) => issue.path),
+        ['settings.densitySettings.density'],
+      );
     });
   });
 
@@ -99,6 +181,21 @@ describe('ConfigParser', () => {
       it(`should parse ${fixture}`, () => {
         const definition = JSON.parse(readFileSync(fixture, 'utf8'));
         assert.doesNotThrow(() => ConfigParser.parse(drivers, definition));
+      });
+    }
+
+    // the configs of the hand-written stories, shown on the documentation pages
+    const useCaseFiles = readdirSync('src/plugins', { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('use-cases.md'))
+      .map((f) => join('src/plugins', f).split('\\').join('/'));
+
+    for (const file of useCaseFiles) {
+      it(`should parse the configs of ${file}`, () => {
+        const blocks = [...readFileSync(file, 'utf8').matchAll(/^```json\n([\s\S]*?)^```$/gm)].map((m) => m[1]);
+        assert.ok(blocks.length > 0, 'no ```json block');
+        for (const block of blocks) {
+          assert.doesNotThrow(() => ConfigParser.parse(drivers, JSON.parse(block)));
+        }
       });
     }
 
